@@ -15,7 +15,7 @@
   // LINKEDIN URL FIXED HERE
   linkedin: "https://www.linkedin.com/in/1nlyabrar/",
   github: "https://github.com/1nlyAbrar",
-  email: "abrar960@gmail.com",
+  email: "fabrar960@gmail.com",
 };
 
 export type Experience = {

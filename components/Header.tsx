@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Download, Menu, X, Command } from "lucide-react";
-import LiveClock from "./LiveClock";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -12,9 +11,9 @@ const links = [
   { href: "/about", label: "ABOUT" },
   { href: "/skills", label: "SKILLS" },
   { href: "/projects", label: "PROJECTS" },
-  { href: "/experience", label: "EXP" },
+  { href: "/experience", label: "EXPERIENCE" }, // Changed from EXP for clarity
   { href: "/certifications", label: "CERTS" },
-  { href: "/services", label: "SERVICES" },
+  // { href: "/services", label: "SERVICES" }, // REMOVED as requested
   { href: "/contact", label: "CONTACT" },
 ];
 
@@ -23,12 +22,10 @@ export default function Header({ onOpenCommand }: { onOpenCommand?: () => void }
   const [open, setOpen] = useState(false);
 
   return (
-    /* INCREASED CONTAINER WIDTH TO PREVENT OVERFLOW */
     <header className="fixed left-1/2 top-6 z-50 w-[98%] max-w-[1400px] -translate-x-1/2">
       
       <div className="relative flex items-center justify-between rounded-xl border border-white/10 bg-[#02040A]/80 px-4 py-3.5 shadow-[0_0_60px_-15px_rgba(0,229,255,0.2)] backdrop-blur-xl transition-all duration-500 hover:shadow-[0_0_80px_-10px_rgba(0,229,255,0.3)]">
         
-        {/* Top Sci-Fi Accent Line */}
         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-neon/80 to-transparent" />
         <div className="absolute left-0 top-0 h-2 w-2 border-l-2 border-t-2 border-neon" />
         <div className="absolute right-0 top-0 h-2 w-2 border-r-2 border-t-2 border-neon" />
@@ -42,7 +39,7 @@ export default function Header({ onOpenCommand }: { onOpenCommand?: () => void }
         </Link>
 
         {/* Center-Left: Nav Links */}
-        <nav className="hidden items-center gap-1 xl:gap-2 lg:flex">
+        <nav className="hidden items-center gap-1 xl:gap-2 lg:flex ml-auto mr-auto">
           {links.map((l) => {
             const active = pathname === l.href;
             return (
@@ -55,31 +52,18 @@ export default function Header({ onOpenCommand }: { onOpenCommand?: () => void }
                 )}
               >
                 {l.label}
-                {/* Active Brackets */}
-                <span
-                  className={cn(
-                    "absolute left-0 top-0 h-1.5 w-1.5 border-l-2 border-t-2 border-neon transition-all duration-300",
-                    active ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                  )}
-                />
-                <span
-                  className={cn(
-                    "absolute bottom-0 right-0 h-1.5 w-1.5 border-b-2 border-r-2 border-neon transition-all duration-300",
-                    active ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                  )}
-                />
-                {/* Hover Background */}
+                <span className={cn("absolute left-0 top-0 h-1.5 w-1.5 border-l-2 border-t-2 border-neon transition-all duration-300", active ? "opacity-100" : "opacity-0 group-hover:opacity-100")} />
+                <span className={cn("absolute bottom-0 right-0 h-1.5 w-1.5 border-b-2 border-r-2 border-neon transition-all duration-300", active ? "opacity-100" : "opacity-0 group-hover:opacity-100")} />
                 <span className="absolute inset-0 -z-10 rounded bg-neon/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Side: Actions & Clock */}
-        <div className="flex shrink-0 items-center gap-2.5 pl-2">
-          <div className="hidden md:block">
-            <LiveClock />
-          </div>
+        {/* Right Side: Actions */}
+        <div className="flex shrink-0 items-center gap-2.5 pl-2 ml-auto lg:ml-0">
+          
+          {/* LiveClock REMOVED */}
 
           <button
             onClick={() => onOpenCommand?.()}
@@ -89,7 +73,6 @@ export default function Header({ onOpenCommand }: { onOpenCommand?: () => void }
             <Command className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
           </button>
 
-          {/* RESUME BUTTON FIXED INSIDE */}
           <a
             href="/resume.pdf"
             download
@@ -130,11 +113,7 @@ export default function Header({ onOpenCommand }: { onOpenCommand?: () => void }
                 {l.label}
               </Link>
             ))}
-            <a 
-              href="/resume.pdf" 
-              download 
-              className="col-span-2 mt-2 flex items-center justify-center gap-2 rounded bg-neon px-3 py-3 font-display text-[10px] font-bold tracking-widest text-ink shadow-[0_0_15px_rgba(0,229,255,0.4)]"
-            >
+            <a href="/resume.pdf" download className="col-span-2 mt-2 flex items-center justify-center gap-2 rounded bg-neon px-3 py-3 font-display text-[10px] font-bold tracking-widest text-ink shadow-[0_0_15px_rgba(0,229,255,0.4)]">
               <Download className="h-4 w-4" /> RESUME
             </a>
           </motion.nav>
