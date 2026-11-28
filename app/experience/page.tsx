@@ -95,8 +95,8 @@ export default function ExperiencePage() {
 
                     {/* Decorative Icon based on type */}
                     <div className="absolute bottom-4 right-4 opacity-10 group-hover:opacity-30 transition-opacity duration-300 pointer-events-none">
-                      {t.type === "Work" ? <Briefcase className="h-12 w-12 text-neon" /> : 
-                       t.type === "Freelance" ? <Award className="h-12 w-12 text-neon" /> :
+                      {t.type.toLowerCase() === "work" ? <Briefcase className="h-12 w-12 text-neon" /> : 
+                       t.type.toLowerCase() === "freelance" ? <Award className="h-12 w-12 text-neon" /> :
                        <GraduationCap className="h-12 w-12 text-neon" />}
                     </div>
 
